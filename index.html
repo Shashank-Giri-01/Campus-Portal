@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexCampus - Peer Vault</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <style>
+        /* Ambient Light Glow Button Effect */
+        .glow-btn {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        .glow-btn::before {
+            content: '';
+            position: absolute;
+            top: -2px; left: -2px; right: -2px; bottom: -2px;
+            background: linear-gradient(45deg, #ef4444, #f43f5e, #e11d48, #991b1b);
+            border-radius: 1rem;
+            z-index: -1;
+            filter: blur(12px);
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+        }
+        .glow-btn:hover::before {
+            opacity: 0.85;
+        }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.75);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+    </style>
+</head>
+<body class="bg-[#0B0F17] text-slate-100 min-h-screen flex items-center justify-center p-4 font-sans antialiased">
+
+    <!-- App Card Container -->
+    <div class="glass-card w-full max-w-md rounded-[32px] p-7 shadow-2xl space-y-6 relative border border-slate-800">
+        
+        <!-- Header Branding -->
+        <div class="text-center space-y-2">
+            <div class="w-14 h-14 bg-gradient-to-tr from-red-600 via-rose-500 to-amber-500 text-white rounded-2xl flex items-center justify-center mx-auto text-2xl font-black shadow-lg shadow-red-600/30">
+                <i class="ri-flashlight-fill"></i>
+            </div>
+            <h1 class="text-2xl font-black text-slate-100 tracking-tight">NexCampus</h1>
+            <p class="text-xs text-slate-400 font-medium" id="flowSub">Campus Peer-to-Peer Identity Gateway</p>
+        </div>
+
+        <!-- STAGE 1: EMAIL ENTRY -->
+<div id="stageEmail" class="space-y-4">
+    <div>
+        <label class="text-[11px] font-extrabold text-slate-400 uppercase tracking-wider">Official Student Email</label>
+        <div class="relative mt-2 flex items-center">
+            <i class="ri-mail-line absolute left-4 text-slate-400 text-lg z-10 pointer-events-none"></i>
+            <input type="email" id="email" class="w-full bg-slate-900/90 border border-slate-700/80 rounded-2xl py-3.5 pl-12 pr-4 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-red-500 transition-all shadow-inner" placeholder="student@somaiya.edu">
+        </div>
+    </div>
+    <button onclick="requestToken()" class="glow-btn w-full bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white font-bold py-3.5 rounded-2xl text-xs uppercase tracking-wider shadow-lg shadow-red-600/20 transition-all">
+        Request Access Token
+    </button>
+</div>
+
+        <!-- STAGE 2: DETAILED REGISTRATION PROFILE -->
+        <div id="stageProfile" class="space-y-3.5 hidden">
+            <div>
+                <label class="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider">Full Name</label>
+                <input type="text" id="name" class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl p-3 text-xs text-slate-200 mt-1 focus:outline-none focus:border-red-500" placeholder="Shashank Giri">
+            </div>
+
+            <div>
+                <label class="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider">Mobile Number (10 Digits Only)</label>
+                <!-- STRICT NUMBER ONLY INPUT VALIDATION -->
+                <input type="text" id="phone" maxlength="10" oninput="validatePhoneNumber(this)" class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl p-3 text-xs text-slate-200 mt-1 focus:outline-none focus:border-red-500 tracking-wider font-mono" placeholder="9876543210">
+                <p id="phoneError" class="text-[10px] text-rose-500 font-bold mt-1 hidden">Only numbers (0-9) allowed! Maximum 10 digits.</p>
+            </div>
+
+            <div>
+    <label class="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider">Branch / Stream / Department</label>
+    <select id="branch" class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl p-3 text-xs text-slate-200 mt-1 focus:outline-none focus:border-red-500">
+        <!-- B.Tech Streams -->
+        <optgroup label="B.Tech / B.E. Programs">
+            <option value="B.Tech - Computer Engineering">B.Tech - Computer Engineering</option>
+            <option value="B.Tech - Information Technology">B.Tech - Information Technology</option>
+            <option value="B.Tech - Artificial Intelligence & Data Science">B.Tech - Artificial Intelligence & Data Science</option>
+            <option value="B.Tech - Computer Science & Business Systems">B.Tech - Computer Science & Business Systems</option>
+            <option value="B.Tech - Cyber Security">B.Tech - Cyber Security</option>
+            <option value="B.Tech - Robotics & Automation">B.Tech - Robotics & Automation</option>
+            <option value="B.Tech - Electronics & Telecommunication">B.Tech - Electronics & Telecommunication</option>
+            <option value="B.Tech - Electronics & Computer Engineering">B.Tech - Electronics & Computer Engineering</option>
+            <option value="B.Tech - Electrical Engineering">B.Tech - Electrical Engineering</option>
+            <option value="B.Tech - Mechanical Engineering">B.Tech - Mechanical Engineering</option>
+            <option value="B.Tech - Civil Engineering">B.Tech - Civil Engineering</option>
+
+            <option value="B.Tech - Chemical Engineering">B.Tech - Chemical Engineering</option>
+            <option value="B.Tech - Mechatronics Engineering">B.Tech - Mechatronics Engineering</option>
+            <option value="B.Tech - Biomedical Engineering">B.Tech - Biomedical Engineering</option>
+            <option value="B.Tech - Biotechnology">B.Tech - Biotechnology</option>
+            <option value="B.Tech - Aeronautical Engineering">B.Tech - Aeronautical Engineering</option>
+
+            <option value="B.Tech - Aerospace Engineering">B.Tech - Aerospace Engineering</option>
+            <option value="B.Tech - Automobile Engineering">B.Tech - Automobile Engineering</option>
+            <option value="B.Tech - Industrial Engineering">B.Tech - Industrial Engineering</option>
+            <option value="B.Tech - Instrumentation Engineering">B.Tech - Instrumentation Engineering</option>
+            <option value="B.Tech - Production Engineering">B.Tech - Production Engineering</option>
+
+            <option value="B.Tech - Environmental Engineering">B.Tech - Environmental Engineering</option>
+            <option value="B.Tech - Agricultural Engineering">B.Tech - Agricultural Engineering</option>
+            <option value="B.Tech - Food Technology">B.Tech - Food Technology</option>
+            <option value="B.Tech - Textile Technology">B.Tech - Textile Technology</option>
+            <option value="B.Tech - Marine Engineering">B.Tech - Marine Engineering</option>
+        </optgroup>
+
+        <!-- M.Tech Streams -->
+        <optgroup label="M.Tech / M.E. Programs">
+            <option value="M.Tech - Computer Engineering">M.Tech - Computer Engineering</option>
+            <option value="M.Tech - Data Science & Analytics">M.Tech - Data Science & Analytics</option>
+            <option value="M.Tech - Artificial Intelligence">M.Tech - Artificial Intelligence</option>
+            <option value="M.Tech - VLSI & Embedded Systems">M.Tech - VLSI & Embedded Systems</option>
+
+            <option value="M.Tech - Communication Systems">M.Tech - Communication Systems</option>
+            <option value="M.Tech - Structural Engineering">M.Tech - Structural Engineering</option>
+            <option value="M.Tech - CAD/CAM & Robotics">M.Tech - CAD/CAM & Robotics</option>
+            <option value="M.Tech - Thermal Engineering">M.Tech - Thermal Engineering</option>
+            <option value="M.Tech - Power Systems">M.Tech - Power Systems</option>
+
+            <option value="M.Tech - Chemical Engineering">M.Tech - Chemical Engineering</option>
+            <option value="M.Tech - Software Engineering">M.Tech - Software Engineering</option>
+
+            <option value="M.Tech - Environmental Management">M.Tech - Environmental Management</option>
+            <option value="M.Tech - Cyber Security">M.Tech - Cyber Security</option>
+            <option value="M.Tech - Construction Management">M.Tech - Construction Management</option>
+            <option value="M.Tech - Manufacturing Technology">M.Tech - Manufacturing Technology</option>
+        </optgroup>
+
+        <!-- Science & Computer Applications -->
+        <optgroup label="Computer Applications & Science">
+            <option value="BCA - Bachelor of Computer Applications">BCA - Bachelor of Computer Applications</option>
+            <option value="MCA - Master of Computer Applications">MCA - Master of Computer Applications</option>
+            <option value="B.Sc - Computer Science">B.Sc - Computer Science</option>
+            <option value="B.Sc - Information Technology">B.Sc - Information Technology</option>
+            <option value="B.Sc - Data Science">B.Sc - Data Science</option>
+            <option value="B.Sc - Biotechnology">B.Sc - Biotechnology</option>
+            <option value="B.Sc - Physics">B.Sc - Physics</option>
+            <option value="B.Sc - Chemistry">B.Sc - Chemistry</option>
+
+            <option value="B.Sc - Mathematics">B.Sc - Mathematics</option>
+            <option value="B.Sc - Statistics">B.Sc - Statistics</option>
+            <option value="B.Sc - Microbiology">B.Sc - Microbiology</option>
+
+            <option value="M.Sc - Computer Science">M.Sc - Computer Science</option>
+            <option value="M.Sc - Information Technology">M.Sc - Information Technology</option>
+            <option value="M.Sc - Biotechnology">M.Sc - Biotechnology</option>
+            <option value="M.Sc - Analytical Chemistry">M.Sc - Analytical Chemistry</option>
+            <option value="M.Sc - Physics">M.Sc - Physics</option>
+            <option value="M.Sc - Mathematics">M.Sc - Mathematics</option>
+
+            <option value="M.Sc - Data Science">M.Sc - Data Science</option>
+            <option value="M.Sc - Microbiology">M.Sc - Microbiology</option>
+        </optgroup>
+
+        <!-- Management Studies -->
+        <optgroup label="Management & Business">
+            <option value="BBA - Bachelor of Business Administration">BBA - Bachelor of Business Administration</option>
+            <option value="BBA - Financial Markets">BBA - Financial Markets</option>
+            <option value="BBA - Logistics & Supply Chain">BBA - Logistics & Supply Chain</option>
+            <option value="BBA - International Business">BBA - International Business</option>
+            <option value="BBA - Digital Marketing">BBA - Digital Marketing</option>
+            <option value="MBA - Finance Management">MBA - Finance Management</option>
+
+            <option value="MBA - Marketing Management">MBA - Marketing Management</option>
+
+            <option value="MBA - Human Resource Management">MBA - Human Resource Management</option>
+            <option value="MBA - Operations & Supply Chain">MBA - Operations & Supply Chain</option>
+            <option value="MBA - Business Analytics">MBA - Business Analytics</option>
+            <option value="MBA - International Business">MBA - International Business</option>
+            <option value="MBA - Information Technology">MBA - Information Technology</option>
+            <option value="MBA - Innovation & Entrepreneurship">MBA - Innovation & Entrepreneurship</option>
+            <option value="MBA - Sports Management">MBA - Sports Management</option>
+            <option value="MBA - Healthcare Management">MBA - Healthcare Management</option>
+        </optgroup>
+
+        <!-- Commerce & Finance -->
+        <optgroup label="Commerce & Commerce Honors">
+            <option value="B.Com - General">B.Com - General</option>
+            <option value="B.Com - Accounting & Finance (BAF)">B.Com - Accounting & Finance (BAF)</option>
+            <option value="B.Com - Banking & Insurance (BBI)">B.Com - Banking & Insurance (BBI)</option>
+
+            <option value="B.Com - Financial Markets (BFM)">B.Com - Financial Markets (BFM)</option>
+
+            <option value="B.Com - Business Administration">B.Com - Business Administration</option>
+            <option value="B.Com - Management Studies (BMS)">B.Com - Management Studies (BMS)</option>
+
+            <option value="B.Com - E-Commerce">B.Com - E-Commerce</option>
+            <option value="M.Com - Advanced Accountancy">M.Com - Advanced Accountancy</option>
+            <option value="M.Com - Business Management">M.Com - Business Management</option>
+            <option value="M.Com - Banking & Finance">M.Com - Banking & Finance</option>
+        </optgroup>
+
+        <!-- Arts, Humanities & Mass Media -->
+        <optgroup label="Arts, Humanities & Design">
+            <option value="B.A. - Economics">B.A. - Economics</option>
+            <option value="B.A. - Psychology">B.A. - Psychology</option>
+
+            <option value="B.A. - Political Science">B.A. - Political Science</option>
+            <option value="B.A. - English Literature">B.A. - English Literature</option>
+            <option value="B.A. - Sociology">B.A. - Sociology</option>
+            <option value="B.A. - Mass Media & Communication (BMM)">B.A. - Mass Media & Communication (BMM)</option>
+            <option value="B.Des - Industrial Design">B.Des - Industrial Design</option>
+
+            <option value="B.Des - Communication Design">B.Des - Communication Design</option>
+            <option value="B.Des - Fashion & Textile Design">B.Des - Fashion & Textile Design</option>
+            <option value="B.Arch - Bachelor of Architecture">B.Arch - Bachelor of Architecture</option>
+            <option value="M.A. - Economics">M.A. - Economics</option>
+
+            <option value="M.A. - Clinical Psychology">M.A. - Clinical Psychology</option>
+            <option value="M.A. - Mass Communication">M.A. - Mass Communication</option>
+            <option value="M.Arch - Master of Architecture">M.Arch - Master of Architecture</option>
+        </optgroup>
+
+        <!-- Law, Education & Research -->
+        <optgroup label="Law, Education & Research">
+            <option value="LL.B - Bachelor of Law (3 Years)">LL.B - Bachelor of Law (3 Years)</option>
+            <option value="B.A. LL.B - Integrated (5 Years)">B.A. LL.B - Integrated (5 Years)</option>
+            <option value="B.B.A. LL.B - Integrated (5 Years)">B.B.A. LL.B - Integrated (5 Years)</option>
+
+            <option value="LL.M - Corporate & Commercial Law">LL.M - Corporate & Commercial Law</option>
+            <option value="B.Ed - Bachelor of Education">B.Ed - Bachelor of Education</option>
+
+            <option value="M.Ed - Master of Education">M.Ed - Master of Education</option>
+            <option value="Ph.D. - Computer Engineering">Ph.D. - Computer Engineering</option>
+            <option value="Ph.D. - Information Technology">Ph.D. - Information Technology</option>
+
+            <option value="Ph.D. - Management Studies">Ph.D. - Management Studies</option>
+
+            <option value="Ph.D. - Basic & Applied Sciences">Ph.D. - Basic & Applied Sciences</option>
+            <option value="Ph.D. - Humanities & Social Sciences">Ph.D. - Humanities & Social Sciences</option>
+        </optgroup>
+    </select>
+</div>
+
+            <div>
+                <label class="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider">6-Digit Verification Token</label>
+                <input type="text" id="otp" maxlength="6" class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl p-3 text-center text-sm font-bold tracking-[0.4em] text-rose-400 mt-1 focus:outline-none focus:border-red-500" placeholder="000000">
+            </div>
+
+            <button onclick="verifySession()" class="glow-btn w-full bg-slate-100 hover:bg-white text-slate-950 font-black py-3.5 rounded-2xl text-xs uppercase tracking-wider shadow-lg transition-all mt-2">
+                Complete Verification & Sync
+            </button>
+        </div>
+
+        <div id="status" class="text-center text-xs font-semibold py-1"></div>
+    </div>
+
+<script>
+    let userEmail = '';
+
+    // STRICT MOBILE VALIDATION LOGIC
+    function validatePhoneNumber(input) {
+        // Replace any character that is NOT a digit (0-9) with empty string
+        input.value = input.value.replace(/[^0-9]/g, '');
+        
+        const err = document.getElementById('phoneError');
+        if (input.value.length < 10) {
+            err.classList.remove('hidden');
+        } else {
+            err.classList.add('hidden');
+        }
+    }
+
+    async function requestToken() {
+        userEmail = document.getElementById('email').value;
+        const status = document.getElementById('status');
+        status.innerText = "Processing domain checks...";
+        status.className = "text-center text-xs font-semibold py-1 text-slate-400";
+
+        const res = await fetch('http://localhost:5000/api/auth/request-otp', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({ email: userEmail })
+        });
+        const data = await res.json();
+
+        if (data.status === 'SUCCESS') {
+            document.getElementById('stageEmail').classList.add('hidden');
+            document.getElementById('stageProfile').classList.remove('hidden');
+            document.getElementById('flowSub').innerText = "Complete your structural user profile";
+            status.innerText = "Token sent! Check server terminal logs.";
+            status.className = "text-center text-xs font-semibold py-1 text-emerald-400";
+        } else {
+            status.innerText = data.message || "Domain Verification Failed!";
+            status.className = "text-center text-xs font-semibold py-1 text-rose-500";
+        }
+    }
+
+    async function verifySession() {
+        const phone = document.getElementById('phone').value;
+        const name = document.getElementById('name').value;
+        const otp = document.getElementById('otp').value;
+
+        if (phone.length !== 10) {
+            return alert("Mobile number must be exactly 10 digits!");
+        }
+        if (!name || !otp) {
+            return alert("Please fill all profile details!");
+        }
+
+        const payload = {
+            email: userEmail,
+            otp: otp,
+            fullName: name,
+            phoneNumber: phone,
+            courseDept: document.getElementById('branch').value
+        };
+
+        const res = await fetch('http://localhost:5000/api/auth/verify-otp', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({ email: userEmail, otp: otp, fullName: name, phoneNumber: phone, courseDept: payload.courseDept })
+        });
+        const data = await res.json();
+
+        if (data.status === 'SUCCESS') {
+            localStorage.setItem('somaiya_vault_token', data.token);
+            localStorage.setItem('somaiya_vault_user', JSON.stringify(data.user));
+            window.location.href = 'dashboard.html';
+        } else {
+            alert(data.message || "Invalid OTP Token!");
+        }
+    }
+</script>
+</body>
+</html>
